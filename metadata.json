@@ -1,0 +1,6 @@
+{
+  "name": "Aqua Sweet",
+  "description": "Aqua Sweet Pakistan — Water Purification Technologies, Domestic/Commercial/Industrial RO Plants, Spare Parts, Inventory, Invoicing, and Customer Service Platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

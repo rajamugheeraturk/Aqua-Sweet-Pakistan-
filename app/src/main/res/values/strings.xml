@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Aqua Sweet</string>
+    <string name="company_name">AQUA SWEET PAKISTAN</string>
+    <string name="company_tagline">WATER PURIFICATION TECHNOLOGIES</string>
+    <string name="company_phone_primary">0346-4690260</string>
+    <string name="company_phone_secondary">0311-2406678</string>
+    <string name="company_email">aquasweetpakistan@gmail.com</string>
+    <string name="hero_headline">Pure Water, Engineered for Homes, Businesses and Industry.</string>
+    <string name="hero_description">Aqua Sweet Pakistan supplies and installs domestic, commercial and industrial RO plants — with membranes, filters, pumps, vessels and valves backed by professional maintenance support.</string>
+    <string name="cta_shop_now">Shop Now</string>
+    <string name="cta_book_service">Book a Service</string>
+    <string name="cta_request_quote">Request a Quote</string>
+    <string name="cta_contact_us">Contact Us</string>
+    <string name="cta_sign_in_google">Sign in with Google</string>
+</resources>

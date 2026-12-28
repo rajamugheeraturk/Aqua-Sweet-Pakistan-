@@ -1,0 +1,309 @@
+{
+  "entities": {
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Authorized admin or staff role record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "STAFF"] },
+        "displayName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer profile record containing contact and delivery defaults.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "city": { "type": "string" },
+        "address": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Customer-facing public product catalog record (strictly excludes purchase price and margin).",
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "subCategory": { "type": "string" },
+        "description": { "type": "string" },
+        "specifications": { "type": "string" },
+        "brand": { "type": "string" },
+        "model": { "type": "string" },
+        "capacity": { "type": "string" },
+        "sellingPrice": { "type": "number" },
+        "stockQuantity": { "type": "integer" },
+        "availabilityStatus": { "type": "string", "enum": ["IN_STOCK", "LOW_STOCK", "OUT_OF_STOCK", "ON_ORDER", "QUOTE_ONLY"] },
+        "published": { "type": "boolean" },
+        "quoteOnly": { "type": "boolean" },
+        "priceApproved": { "type": "boolean" },
+        "imageAssetKey": { "type": "string" },
+        "imageMediaIds": { "type": "array" },
+        "unit": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sku", "name", "category", "sellingPrice", "stockQuantity", "availabilityStatus", "published", "quoteOnly", "priceApproved", "createdAt", "updatedAt"]
+    },
+    "ProductCost": {
+      "title": "ProductCost",
+      "description": "Private admin-only purchase price, margin, market reference, and reorder threshold.",
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string" },
+        "purchasePrice": { "type": "number" },
+        "profitMargin": { "type": "number" },
+        "marketReferencePrice": { "type": "number" },
+        "marketPriceSource": { "type": "string" },
+        "marketVerificationDate": { "type": "string" },
+        "manualPriceOverride": { "type": "boolean" },
+        "autoRecalculate": { "type": "boolean" },
+        "adminReviewRequired": { "type": "boolean" },
+        "minStockLevel": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sku", "purchasePrice", "profitMargin", "manualPriceOverride", "autoRecalculate", "adminReviewRequired", "minStockLevel", "updatedAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Storefront hero or promo banner managed by admin.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "destinationRoute": { "type": "string" },
+        "mediaId": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "displayOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "enabled", "displayOrder", "createdAt", "updatedAt"]
+    },
+    "PublicSettings": {
+      "title": "PublicSettings",
+      "description": "Public company branding, contact info, website URL, logo media ID, and invoice JazzCash QR reference.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string" },
+        "tagline": { "type": "string" },
+        "phonePrimary": { "type": "string" },
+        "phoneSecondary": { "type": "string" },
+        "email": { "type": "string" },
+        "websiteUrl": { "type": "string" },
+        "logoMediaId": { "type": "string" },
+        "jazzCashQrMediaId": { "type": "string" },
+        "jazzCashQrLabel": { "type": "string" },
+        "jazzCashQrEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyName", "phonePrimary", "email", "jazzCashQrEnabled", "updatedAt"]
+    },
+    "PricingSettings": {
+      "title": "PricingSettings",
+      "description": "Admin-only default margin, category margins, tax rate, and auto recalculation preference.",
+      "type": "object",
+      "properties": {
+        "defaultMarginPercent": { "type": "number" },
+        "autoRecalculateEnabled": { "type": "boolean" },
+        "taxPercent": { "type": "number" },
+        "categoryMargins": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["defaultMarginPercent", "autoRecalculateEnabled", "taxPercent", "updatedAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Persistent compressed JPEG asset stored in Firestore as Base64 for product photos, banners, logo, and JazzCash QR.",
+      "type": "object",
+      "properties": {
+        "purpose": { "type": "string", "enum": ["PRODUCT", "BANNER", "LOGO", "JAZZCASH_QR"] },
+        "mimeType": { "type": "string" },
+        "base64Data": { "type": "string" },
+        "fileName": { "type": "string" },
+        "uploadedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["purpose", "mimeType", "base64Data", "uploadedBy", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "deliveryAddress": { "type": "string" },
+        "city": { "type": "string" },
+        "notes": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["PENDING", "CONFIRMED", "PROCESSING", "DISPATCHED", "DELIVERED", "CANCELLED"] },
+        "inventoryDeducted": { "type": "boolean" },
+        "invoiceId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "orderNumber", "customerName", "customerPhone", "deliveryAddress", "items", "subtotal", "totalAmount", "status", "inventoryDeducted", "createdAt", "updatedAt"]
+    },
+    "Quotation": {
+      "title": "Quotation",
+      "description": "Customer quote request or official admin-issued quotation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "quoteNumber": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "projectTitle": { "type": "string" },
+        "waterSource": { "type": "string" },
+        "requiredCapacity": { "type": "string" },
+        "requirements": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "validUntil": { "type": "string" },
+        "status": { "type": "string", "enum": ["REQUESTED", "ISSUED", "ACCEPTED", "REJECTED", "CONVERTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "quoteNumber", "customerName", "customerPhone", "projectTitle", "items", "subtotal", "discount", "totalAmount", "status", "createdAt", "updatedAt"]
+    },
+    "ServiceRequest": {
+      "title": "ServiceRequest",
+      "description": "Installation booking, maintenance request, or complaint.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "ticketNumber": { "type": "string" },
+        "requestType": { "type": "string", "enum": ["INSTALLATION", "MAINTENANCE", "COMPLAINT"] },
+        "serviceCategory": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "address": { "type": "string" },
+        "preferredDate": { "type": "string" },
+        "description": { "type": "string" },
+        "adminNotes": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "SCHEDULED", "IN_PROGRESS", "RESOLVED", "CANCELLED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "ticketNumber", "requestType", "serviceCategory", "customerName", "customerPhone", "description", "status", "createdAt", "updatedAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Customer-facing branded invoice (strictly excludes purchase prices and profit margins).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "invoiceDate": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "orderId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "customerAddress": { "type": "string" },
+        "lineItems": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "grandTotal": { "type": "number" },
+        "amountPaid": { "type": "number" },
+        "balanceDue": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["UNPAID", "PARTIAL", "PAID"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "invoiceNumber", "invoiceDate", "customerName", "customerPhone", "lineItems", "subtotal", "discount", "taxAmount", "grandTotal", "amountPaid", "balanceDue", "paymentStatus", "createdAt", "updatedAt"]
+    },
+    "PlantAssembly": {
+      "title": "PlantAssembly",
+      "description": "Private admin-only BOM plant assembly record.",
+      "type": "object",
+      "properties": {
+        "plantCode": { "type": "string" },
+        "plantName": { "type": "string" },
+        "plantCategory": { "type": "string" },
+        "plantCapacity": { "type": "string" },
+        "plantModel": { "type": "string" },
+        "assemblyDate": { "type": "string" },
+        "customerName": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "technicalNotes": { "type": "string" },
+        "status": { "type": "string", "enum": ["DRAFT", "IN_PROGRESS", "COMPLETED", "DELIVERED", "CANCELLED"] },
+        "components": { "type": "array" },
+        "membraneCost": { "type": "number" },
+        "pumpCost": { "type": "number" },
+        "filterCost": { "type": "number" },
+        "fittingsCost": { "type": "number" },
+        "tankCost": { "type": "number" },
+        "electricalCost": { "type": "number" },
+        "otherMaterialCost": { "type": "number" },
+        "labourCost": { "type": "number" },
+        "transportationCost": { "type": "number" },
+        "otherExpenses": { "type": "number" },
+        "totalAssemblyCost": { "type": "number" },
+        "deductFromInventory": { "type": "boolean" },
+        "inventoryDeducted": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["plantCode", "plantName", "plantCategory", "status", "components", "totalAssemblyCost", "deductFromInventory", "inventoryDeducted", "createdBy", "createdAt", "updatedAt"]
+    },
+    "InventoryTransaction": {
+      "title": "InventoryTransaction",
+      "description": "Private admin-only stock movement audit trail.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "sku": { "type": "string" },
+        "type": { "type": "string", "enum": ["STOCK_IN", "STOCK_OUT", "SOLD", "ASSEMBLY_USED", "ASSEMBLY_RESTORED", "RETURNED", "DAMAGED", "ADJUSTMENT"] },
+        "quantityChange": { "type": "integer" },
+        "previousStock": { "type": "integer" },
+        "newStock": { "type": "integer" },
+        "referenceId": { "type": "string" },
+        "note": { "type": "string" },
+        "performedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "sku", "type", "quantityChange", "previousStock", "newStock", "performedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": { "schema": { "$ref": "#/entities/AdminRole" }, "description": "Admin/staff RBAC directory" },
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Customer profile documents" },
+    "/products/{productId}": { "schema": { "$ref": "#/entities/Product" }, "description": "Public storefront product catalog" },
+    "/product_costs/{productId}": { "schema": { "$ref": "#/entities/ProductCost" }, "description": "Admin-only cost & margin pricing data" },
+    "/banners/{bannerId}": { "schema": { "$ref": "#/entities/Banner" }, "description": "Homepage storefront banners" },
+    "/public_settings/{settingId}": { "schema": { "$ref": "#/entities/PublicSettings" }, "description": "Company info, website URL, logo & JazzCash QR config" },
+    "/pricing_settings/{settingId}": { "schema": { "$ref": "#/entities/PricingSettings" }, "description": "Admin-only default & category profit margin config" },
+    "/media_assets/{mediaId}": { "schema": { "$ref": "#/entities/MediaAsset" }, "description": "Uploaded images stored persistently" },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/Order" }, "description": "Customer orders" },
+    "/quotations/{quoteId}": { "schema": { "$ref": "#/entities/Quotation" }, "description": "Quotations and quote requests" },
+    "/service_requests/{requestId}": { "schema": { "$ref": "#/entities/ServiceRequest" }, "description": "Installation, maintenance & complaints" },
+    "/invoices/{invoiceId}": { "schema": { "$ref": "#/entities/Invoice" }, "description": "Customer invoices" },
+    "/plant_assemblies/{assemblyId}": { "schema": { "$ref": "#/entities/PlantAssembly" }, "description": "Admin-only Plant Assembly Records (BOM)" },
+    "/inventory_transactions/{txId}": { "schema": { "$ref": "#/entities/InventoryTransaction" }, "description": "Admin-only stock movement ledger" }
+  }
+}
